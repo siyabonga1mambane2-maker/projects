@@ -1,0 +1,21 @@
+body {
+   text-align: center;
+   margin-top: 1fr;
+   margin-bottom: 1fr;
+   margin-left: 1fr;
+   margin-right: 1fr;
+}
+
+button{
+    color: red;
+    width: 200px;
+    height: 40px;
+    border-width: 8px;
+}
+
+.dv{
+    padding-left: 1fr;
+    padding-bottom: 1fr;
+    padding-top: 1fr;
+    padding-right: 1fr;
+}

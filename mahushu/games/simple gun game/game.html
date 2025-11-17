@@ -1,0 +1,72 @@
+<html lang="en">
+    <link rel="stylesheet" href="game.css">
+<script src="game.js"></script>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Defender</title>   
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>SPACE DEFENDER</h1>
+            <div class="game-info">
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-value" id="score">0</div>
+                        <div class="stat-label">SCORE</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="lives">3</div>
+                        <div class="stat-label">LIVES</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="level">1</div>
+                        <div class="stat-label">LEVEL</div>
+                    </div>
+                </div>
+                <div class="powerups">
+                    <div class="powerup" id="rapidFire">
+                        <div class="powerup-icon">⚡</div>
+                        <div class="powerup-name">RAPID FIRE</div>
+                    </div>
+                    <div class="powerup" id="shield">
+                        <div class="powerup-icon">🛡️</div>
+                        <div class="powerup-name">SHIELD</div>
+                    </div>
+                    <div class="powerup" id="multiShot">
+                        <div class="powerup-icon">🔫</div>
+                        <div class="powerup-name">MULTI SHOT</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="game-area">
+            <div class="stars" id="stars"></div>
+            <canvas id="gameCanvas"></canvas>
+            <div class="game-over" id="gameOver">
+                <h2>GAME OVER</h2>
+                <p>Final Score: <span id="finalScore">0</span></p>
+                <button id="restartBtn">PLAY AGAIN</button>
+            </div>
+        </div>
+        <div class="controls">
+            <button id="startBtn">START GAME</button>
+            <button id="pauseBtn" disabled>PAUSE</button>
+        </div>
+        <div class="mobile-controls">
+            <div class="mobile-btn" id="leftBtn">←</div>
+            <div class="mobile-btn" id="rightBtn">→</div>
+            <div class="mobile-btn" id="shootBtn">FIRE</div>
+        </div>
+        <div class="instructions">
+            <h2>HOW TO PLAY</h2>
+            <p>← → : Move your spaceship left and right</p>
+            <p>SPACE / CLICK : Shoot at incoming enemies</p>
+            <p>Collect power-ups for special abilities</p>
+            <p>Destroy enemies to earn points and advance levels</p>
+            <p>Avoid enemy fire and collisions to survive!</p>
+        </div>
+    </div>
+</body>
+</html>

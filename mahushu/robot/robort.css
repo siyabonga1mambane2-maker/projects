@@ -1,0 +1,342 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #1a2a6c, #b21f1f, #fdbb2d);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .robot-container {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            margin-bottom: 30px;
+        }
+
+        .robot {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+
+        .head {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 100px;
+            background-color: #3498db;
+            border-radius: 50%;
+            z-index: 10;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.5s ease;
+        }
+
+        .eye {
+            position: absolute;
+            top: 30px;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .eye.left {
+            left: 25px;
+        }
+
+        .eye.right {
+            right: 25px;
+        }
+
+        .pupil {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            width: 10px;
+            height: 10px;
+            background-color: #222;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .mouth {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 10px;
+            background-color: #222;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .body {
+            position: absolute;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 120px;
+            background-color: #2ecc71;
+            border-radius: 10px;
+            z-index: 5;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.5s ease;
+        }
+
+        .antenna {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 30px;
+            background-color: #e74c3c;
+            z-index: 9;
+        }
+
+        .antenna::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -3px;
+            width: 10px;
+            height: 10px;
+            background-color: #f1c40f;
+            border-radius: 50%;
+        }
+
+        .arm {
+            position: absolute;
+            width: 30px;
+            height: 100px;
+            background-color: #e74c3c;
+            border-radius: 15px;
+            transition: transform 0.5s ease, background-color 0.5s ease;
+        }
+
+        .arm.left {
+            top: 110px;
+            left: 20px;
+            transform-origin: top center;
+        }
+
+        .arm.right {
+            top: 110px;
+            right: 20px;
+            transform-origin: top center;
+        }
+
+        .hand {
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 25px;
+            height: 20px;
+            background-color: #f39c12;
+            border-radius: 10px 10px 15px 15px;
+        }
+
+        .leg {
+            position: absolute;
+            width: 30px;
+            height: 120px;
+            background-color: #f39c12;
+            border-radius: 15px;
+            transition: transform 0.5s ease, background-color 0.5s ease;
+        }
+
+        .leg.left {
+            top: 220px;
+            left: 45px;
+            transform-origin: top center;
+        }
+
+        .leg.right {
+            top: 220px;
+            right: 45px;
+            transform-origin: top center;
+        }
+
+        .foot {
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 35px;
+            height: 15px;
+            background-color: #7f8c8d;
+            border-radius: 10px 10px 5px 5px;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+            max-width: 600px;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            min-width: 120px;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        button:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 18px;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .jumping {
+            animation: jump 1s ease;
+        }
+
+        @keyframes jump {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-80px); }
+        }
+
+        .walking {
+            animation: walk 5s infinite alternate;
+        }
+
+        @keyframes walk {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(50px); }
+        }
+
+        .arms-up .arm.left {
+            transform: rotate(-45deg);
+        }
+
+        .arms-up .arm.right {
+            transform: rotate(45deg);
+        }
+
+        .legs-up .leg.left {
+            transform: rotate(-30deg);
+        }
+
+        .legs-up .leg.right {
+            transform: rotate(30deg);
+        }
+
+        .dancing {
+            animation: dance 1s infinite;
+        }
+
+        @keyframes dance {
+            0%, 100% { transform: rotate(0); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        .happy .mouth {
+            height: 5px;
+            width: 30px;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .happy .eye {
+            transform: scaleY(0.7);
+        }
+
+        .sad .mouth {
+            height: 5px;
+            width: 30px;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .sad .eye {
+            transform: scaleY(0.7) rotate(180deg);
+        }
+
+        .surprised .mouth {
+            height: 15px;
+            width: 15px;
+            border-radius: 50%;
+        }
+
+        .surprised .eye {
+            transform: scale(1.2);
+        }
+
+        .color-picker {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .color-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid white;
+            transition: transform 0.2s;
+        }
+
+        .color-option:hover {
+            transform: scale(1.2);
+        }
+
+        .color-blue { background-color: #3498db; }
+        .color-red { background-color: #e74c3c; }
+        .color-green { background-color: #2ecc71; }
+        .color-purple { background-color: #9b59b6; }
+        .color-yellow { background-color: #f1c40f; }
+    

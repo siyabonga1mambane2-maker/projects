@@ -1,0 +1,339 @@
+<html>
+    <head>
+        <title>Smart Factory</title>
+          <style>
+        .menu{
+            width: 100%;
+            float: left;
+        }
+        .navbar{
+            float: left;
+            display: flex;
+        }
+        .navbar ul{
+            margin-left: 230px;
+            display: flex;
+        }
+        .navbar ul li{
+            float: right;
+            margin-left: 50px;
+        }
+        .search{
+            padding-top: 10px;
+            height: 20px;
+            display: flex;
+            margin-left: 320px;
+        }
+        .logo{
+            font-size: larger;
+            padding-left: 5px;
+            font-style: oblique;
+            color: orangered;
+        }
+        .home :hover{
+            color: chartreuse;
+        }
+        .navbar ul li a{
+           color: white; 
+        }
+        .about :hover{
+            color: chartreuse;
+        }
+        .contact :hover{
+            color: chartreuse;
+        }
+        .prototype :hover{
+            color: chartreuse;
+        }
+        body{
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(wxy.png);
+        }
+        h1{
+            text-align: center;
+            color: white;
+        }
+        h2{
+            text-align: center;
+            color: white;
+        }
+        h3{
+            color: aliceblue;
+        }
+        .one{
+            margin-top: 20px;
+            border-radius: 10px;
+            background-color: rgb(97, 128, 128);
+            justify-self: center;
+            text-align: center;
+            display: block;
+            width: 30%;
+            margin-left: 30px;
+            align-content: center;
+        }
+        .two{
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            font-size: larger;
+            color: aliceblue;
+        }
+        .btn{
+            display: flex;
+            margin-left: 20px;
+        }
+        .btnp{
+            margin-left: 20px;
+        }
+        button{
+            background-color: red;
+            height: 55px;
+            width: 125px;
+        }
+        .btp{
+            margin-left: 55px;
+        }
+        .btp1{
+            margin-left: 95px;
+        }
+        .nine{
+            text-align: center;
+            display: flex;
+        }
+        .searchbtn{
+            background-color: aliceblue;
+            width: 80px;
+            height: 20px;
+        }
+        .btna{
+            background-color: green;
+        }
+        </style>
+    </head>
+    <body>
+        <div class="menu">
+            <div class="navbar">
+                <div class="logo"><h3>SMFactory</h3></div>
+                <div class="search">
+                    <input type="text" id="search" placeholder="search">
+                    <button class="searchbtn">Search</button>
+                </div>
+                <ul>
+                    <li class="home"><a href="/Users/L450/Desktop/SMART%20FACTORY/smart-factory.html">Home</a></li>
+                    <li class="about"><a href="/Users/L450/Desktop/SMART%20FACTORY/About.html">About</a></li>
+                    <li class="contact"><a href="/Users/L450/Desktop/SMART%20FACTORY/Contact.html">Contact</a></li>
+                    <li class="prototype"><a href="/Users/L450/Desktop/SMART%20FACTORY/Prototype.html">Prototype</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <h1>PROTOTYPE</h1>
+        <div class="nine">
+            <div class="one">
+                <h2>security</h2>
+                <div class="btn"><button id="btna" onclick="alarm()" class="btna">Alarm</button><button class="btnp" id="btnp" onclick="password()">password</button></div>
+                <div class="btn"><h3 id="alarmr" class="btp">on</h3><h3 id="passwod" class="btp1">locked</h3></div>
+            </div>
+
+            <div class="one">
+                <h2>Safety Measures</h2>
+                <div class="btn"><button id="btns" onclick="smoke()">Smoke <br> sensor</button><button class="btnp" id="btnws" onclick="water()">Water <br> Springklers</button><button class="btnp" id="btnw" onclick="windows()">Windows</button></div>
+                <div class="btn"><h3 class="btp" id="smokesensor">off</h3><h3 class="btp1" id="waterspringler">off</h3><h3 class="btp1" id="widows">closed</h3></div>
+            </div> 
+            
+            <div class="one">
+                <h2>Lights</h2>
+                <div class="btn"><button id="btnol" onclick="outside()">Outside <br> Lights</button><button class="btnp" id="btnil" onclick="inside()">Inside <br> Lights</button></div>
+                <div class="btn"><h3 class="btp" id="outsidelights">off</h3><h3 class="btp1" id="insidelights">off</h3></div>
+            </div> 
+        </div>
+
+        <div class="nine">
+            <div class="one">
+                <h2>Doors & Gate</h2>
+                <div class="btn"><button id="btnd" onclick="doors()">Doors</button><button class="btnp" id="btng" onclick="gate()">Gate</button></div>
+                <div class="btn"><h3 class="btp" id="doos">closed</h3><h3 class="btp1" id="gater">closed</h3></div>
+            </div>     
+
+            <div class="one">
+                <h2>Motion Sensors</h2>
+                <div class="btn"><button id="btnmsd" onclick="msdoors()">Motion <br>Sensor <br>(Doors)</button><button class="btnp" id="btnmsg" onclick="msgate()">Motion <br>Sensor <br>(Gate)</button></div>
+                <div class="btn"><h3 class="btp" id="motionsensordoors">off</h3><h3 class="btp1" id="motionsensorgate">off</h3></div>
+            </div> 
+
+             <div class="one">
+                <h2>Time</h2>
+                <div class="btn"><button id="btnpm" onclick="pm()">>=18:00pm || <08:00am</button><button class="btnp" id="btnam" onclick="am()">>=08:00am || <18:00pm</button></div>
+            </div> 
+        </div>
+    </body>
+</html>
+
+<script>
+    function alarm(){
+        if (btna.style.backgroundColor==='green'){
+            btna.style.backgroundColor='red';
+            alarmr.textContent='off';
+            btnp.style.backgroundColor='green';
+            passwod.textContent='open';
+        } else {
+            btna.style.backgroundColor='green';
+            alarmr.textContent='on';
+            btnp.style.backgroundColor='red';
+            passwod.textContent='locked';
+        }
+    }
+    
+     function password(){
+        if (btnp.style.backgroundColor==='red'){
+            btnp.style.backgroundColor='green';
+            passwod.textContent='open';
+            btna.style.backgroundColor='red';
+            alarmr.textContent='off';
+        } else {
+            btnp.style.backgroundColor='red';
+            passwod.textContent='locked';
+            btna.style.backgroundColor='green';
+            alarmr.textContent='on';
+        }
+    }    
+
+     function smoke(){
+        if (btns.style.backgroundColor==='red'){
+            btns.style.backgroundColor='green';
+            smokesensor.textContent='on';
+            btnws.style.backgroundColor='green';
+            waterspringler.textContent='on';
+            btnw.style.backgroundColor='green';
+            widows.textContent='open';
+        } else {
+            btns.style.backgroundColor='red';
+            smokesensor.textContent='off';
+            btnws.style.backgroundColor='red';
+            waterspringler.textContent='off';
+            btnw.style.backgroundColor='red';
+            widows.textContent='closed';
+        }
+    }    
+
+     function water(){
+        if (btnws.style.backgroundColor==='red'){
+            btnws.style.backgroundColor='green';
+            waterspringler.textContent='on';
+        } else {
+            btnws.style.backgroundColor='red';
+            waterspringler.textContent='off';
+        }
+    }    
+
+     function windows(){
+        if (btnw.style.backgroundColor==='red'){
+            btnw.style.backgroundColor='green';
+            widows.textContent='open';
+        } else {
+            btnw.style.backgroundColor='red';
+            widows.textContent='closed';
+        }
+    }    
+
+     function outside(){
+        if (btnol.style.backgroundColor==='red'){
+            btnol.style.backgroundColor='green';
+            outsidelights.textContent='on';
+        } else {
+            btnol.style.backgroundColor='red';
+            outsidelights.textContent='off';
+        }
+    }    
+
+     function inside(){
+        if (btnil.style.backgroundColor==='red'){
+            btnil.style.backgroundColor='green';
+            insidelights.textContent='on';
+        } else {
+            btnil.style.backgroundColor='red';
+            insidelights.textContent='off';
+        }
+    }    
+
+     function doors(){
+        if (btnd.style.backgroundColor==='red'){
+            btnd.style.backgroundColor='green';
+            doos.textContent='open';
+        } else {
+            btnd.style.backgroundColor='red';
+            doos.textContent='closed';
+        }
+    }    
+
+     function gate(){
+        if (btng.style.backgroundColor==='red'){
+            btng.style.backgroundColor='green';
+            gater.textContent='open';
+        } else {
+            btng.style.backgroundColor='red';
+            gater.textContent='closed';
+        }
+    }    
+
+     function msdoors(){
+        if (btnmsd.style.backgroundColor==='red'){
+            btnmsd.style.backgroundColor='green';
+            motionsensordoors.textContent='on';
+            btnd.style.backgroundColor='green';
+            doos.textContent='open';
+        } else {
+            btnmsd.style.backgroundColor='red';
+            motionsensordoors.textContent='off';
+            btnd.style.backgroundColor='red';
+            doos.textContent='closed';
+        }
+    }    
+
+     function msgate(){
+        if (btnmsg.style.backgroundColor==='red'){
+            btnmsg.style.backgroundColor='green';
+            motionsensorgate.textContent='on';
+            btng.style.backgroundColor='green';
+            gater.textContent='open';
+        } else {
+            btnmsg.style.backgroundColor='red';
+            motionsensorgate.textContent='off';
+            btng.style.backgroundColor='red';
+            gater.textContent='closed';
+        }
+    }    
+
+     function pm(){
+        if (btnpm.style.backgroundColor==='red'){
+            btnpm.style.backgroundColor='green';
+            btnam.style.backgroundColor='red';
+            outsidelights.textContent='on';
+            btnol.style.backgroundColor='green';
+            insidelights.textContent='off';
+            btnil.style.backgroundColor='red';            
+        } else {
+            btnpm.style.backgroundColor='red';
+            btnam.style.backgroundColor='green';
+            outsidelights.textContent='off';
+            btnol.style.backgroundColor='red';
+            insidelights.textContent='on';
+            btnil.style.backgroundColor='green';
+        }
+    }    
+
+     function am(){
+        if (btnam.style.backgroundColor==='red'){
+            btnam.style.backgroundColor='green';
+            btnpm.style.backgroundColor='red';
+            insidelights.textContent='on';
+            btnil.style.backgroundColor='green';
+            outsidelights.textContent='off';
+            btnol.style.backgroundColor='red';
+        } else {
+            btnam.style.backgroundColor='red';
+            btnpm.style.backgroundColor='green';
+            insidelights.textContent='off';
+            btnil.style.backgroundColor='red';
+            outsidelights.textContent='on';
+            btnol.style.backgroundColor='green';
+        }
+    }    
+</script>

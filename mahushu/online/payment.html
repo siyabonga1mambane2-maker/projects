@@ -1,0 +1,55 @@
+ <html>
+<head>
+   
+</head>
+<body>
+    <div class="container">
+        <h1>payment</h1>
+        <form id="dataForm">
+            <div class="form-group">
+                <label for="name on card">Name on card:</label>
+                <input type="text" id="name on card" name="name on card">
+            </div>
+            
+            <div class="account number">
+                <label for="account number">account number:</label>
+                <input type="text" id="account number" name="account number">
+            </div>
+
+            <div class="cvv">
+                <label for="cvv">cvv:</label>
+                <input type="text" id="cvv" name="cvv">
+            </div>
+
+            <div class="expiry date">
+            <input type="month">
+            </div>
+
+             <div class="form-group">
+                <label for="BANK">BANK:</label>
+                <select id="BANK" name="BANK">
+                    <option value="">Select Bank</option>
+                    <option value="ABSA">ABSA</option>
+                    <option value="CAPITEC">CAPITEC</option>
+                    <option value="NEDBANK">NEDBANK</option>
+                    <option value="TYMEBANK">TYMEBANK</option>
+                    <option value="FNB">FNB</option>
+                    <option value="STANDARD BANK">STANDARD BANK</option>
+                </select>
+            </div>
+
+            
+            <div class="form-group">
+                <label for="comments">Comments:</label>
+                <textarea id="comments" name="comments" rows="4"></textarea>
+            </div>
+            
+            <button class="btn-procide to payment" onclick="window.location.href='payment.html'">procide to payment</button>
+            <button type="button" id="exportCsv" class="btn-export">Cancel</button>
+        </form>
+        
+        <div id="message" class="message"></div>
+    </div>
+</body>
+</html>
+

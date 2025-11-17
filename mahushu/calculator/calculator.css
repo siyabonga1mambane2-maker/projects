@@ -1,0 +1,14 @@
+.btn1{
+    color: black;
+    background-color: gold;
+    border-radius: 4px;
+    height: 40px;
+    border-width: 8px;
+}
+
+.dv{
+    background-color: gray;
+    text-align: center;
+    padding: 30px;
+    justify-content: center;
+}

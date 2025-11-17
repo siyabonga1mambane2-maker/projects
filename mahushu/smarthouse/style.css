@@ -1,0 +1,47 @@
+body{
+    background-color: #08f0fc;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+}
+
+.btn1{
+    color: black;
+    background-color: red;
+    border-radius: 5px;
+    height: 40px;
+}
+.btn2{
+    color: black;
+    background-color: red;
+    border-radius: 5px;
+    height: 40px;
+}
+.btn3{
+    color: black;
+    background-color: red;
+    border-radius: 5px;
+    height: 40px;
+}
+.btn4{
+    color: black;
+    background-color: red;
+    border-radius: 5px;
+    height: 40px;
+}
+.btn5{
+    color: black;
+    background-color: red;
+    border-radius: 5px;
+    height: 40px;
+}
+.btn6{
+    color: black;
+    background-color: red;
+    border-radius: 5px;
+    height: 40px;
+}
+img{
+    width:200px;
+    height:200px;
+}
